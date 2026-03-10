@@ -1,0 +1,36 @@
+﻿@Version = v1
+@SimpleApi_HostAddress = http://localhost:5236/api/{{Version}}
+@forecastId = 1
+
+GET {{SimpleApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+### Получение прогноза по Id (GET)
+GET {{SimpleApi_HostAddress}}/weatherforecast/{{forecastId}}
+Accept: application/json
+
+### Создание нового прогноза (POST)
+POST {{SimpleApi_HostAddress}}/weatherforecast
+Content-Type: application/json
+Accept: application/json
+
+{
+  "date": "2026-01-15",
+  "temperatureC": 25,
+  "summary": "Warm"
+}
+
+### Обновление прогноза по Id (UPDATE)
+PUT {{SimpleApi_HostAddress}}/weatherforecast/{{forecastId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "date": "2026-01-16",
+  "temperatureC": 30,
+  "summary": "Hot"
+}
+
+### Удаление прогноза по Id (DELETE)
+DELETE {{SimpleApi_HostAddress}}/weatherforecast/{{forecastId}}
+Accept: application/json

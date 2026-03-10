@@ -1,0 +1,106 @@
+/* Modal styles */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.modal h3 {
+    margin: 0 0 8px;
+}
+
+.modal p {
+    margin: 0 0 16px;
+    color: #555;
+    font-size: 14px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.modal-actions button {
+    padding: 6px 12px;
+}
+
+.modal-actions .danger {
+    background: #e53935;
+    color: white;
+    border: none;
+}
+
+
+/* Modal Content */
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Field wrapper */
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Labels */
+.form-field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+}
+
+/* Inputs */
+.form-field input,
+.form-field textarea {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    background: #fff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Focus */
+.form-field input:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: #4f46e5;
+    /* subtle indigo */
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+}
+
+/* Textarea */
+.form-field textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Placeholder */
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: #aaa;
+}
+
+/* Disabled (на будущее) */
+.form-field input:disabled,
+.form-field textarea:disabled {
+    background: #f7f7f7;
+    color: #999;
+}

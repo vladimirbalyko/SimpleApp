@@ -1,0 +1,51 @@
+﻿# For more info on HTTP files go to https://aka.ms/vs/httpfile
+@baseUrl = http://localhost:5236
+@id = 1
+@objectId = ff8081819782e69e019bbd0615334270
+
+### Sync and save external objects
+POST {{baseUrl}}/api/v1/external-objects/sync
+Accept: application/json
+
+### Получить список объектов из внешнего API
+GET {{baseUrl}}/api/v1/external-objects
+Accept: application/json
+
+### Получить объект из внешнего API по ID
+GET {{baseUrl}}/api/v1/external-objects/{{id}}
+Accept: application/json
+
+### POST object to external API
+POST {{baseUrl}}/api/v1/external-objects
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Apple MacBook Pro 16",
+  "data": {
+    "year": 2019,
+    "price": 1849.99,
+    "CPU model": "Intel Core i9",
+    "Hard disk size": "1 TB"
+  }
+}
+
+### Update object (PUT)
+PUT {{baseUrl}}/api/v1/external-objects/{{objectId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Apple MacBook Pro 16",
+  "data": {
+    "year": 2019,
+    "price": 2049.99,
+    "CPU model": "Intel Core i9",
+    "Hard disk size": "1 TB",
+    "color": "silver"
+  }
+}
+
+### DELETE external object
+DELETE {{baseUrl}}/api/v1/external-objects/{{objectId}}
+Accept: application/json

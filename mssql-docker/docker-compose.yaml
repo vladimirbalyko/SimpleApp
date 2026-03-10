@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "Tester11"
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    healthcheck:
+      test: [
+        "CMD",
+        "/opt/mssql-tools/bin/sqlcmd",
+        "-S", "localhost",
+        "-U", "sa",
+        "-P", "Tester11",
+        "-Q", "SELECT 1"
+      ]
+      interval: 10s
+      retries: 10
+
+volumes:
+  mssql_data:
